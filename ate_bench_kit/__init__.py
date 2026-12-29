@@ -1,5 +1,6 @@
-"""ate_bench_kit — Minimal ATE hardware bridge & control utilities."""
+"""ate_bench_kit — Minimal ATE hardware bridge, PID & session logging utilities."""
+from .logger import BenchSessionLogger
 from .pid import PIDController
 
-__all__ = ["PIDController"]
-__version__ = "1.0.0"
+__all__ = ["PIDController", "BenchSessionLogger"]
+__version__ = "1.1.0"
