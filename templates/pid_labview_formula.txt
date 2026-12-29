@@ -1,0 +1,8 @@
+// LabVIEW Formula Node — Discrete PID (dt = 0.01 s, anti-windup clamp)
+err = sp - pv;
+d_raw = (err - prev_err) / dt;
+d_filt = d_filt + (dt / 0.03) * (d_raw - d_filt);
+u_raw = kp * err + ki * (integ + err * dt) + kd * d_filt;
+u = max(-100.0, min(100.0, u_raw));
+if (u == u_raw) { integ = integ + err * dt; }
+prev_err = err;
